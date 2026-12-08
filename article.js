@@ -1,74 +1,85 @@
 
 const $ = id => document.getElementById(id);
 
-const configured = () =>
-  window.AMISA_CONFIG &&
-  window.AMISA_CONFIG.supabaseUrl.startsWith('https://') &&
-  window.AMISA_CONFIG.supabaseAnonKey.length > 20 &&
-  !window.AMISA_CONFIG.supabaseUrl.includes('PASTE_');
+const configured = () => {
+  const config = window.AMISA_CONFIG;
 
-function escapeHTML(value = '') {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char]);
-}
+  return (
+    typeof config?.supabaseUrl === 'string' &&
+    config.supabaseUrl.startsWith('https://') &&
+    typeof config.supabaseAnonKey === 'string' &&
+    config.supabaseAnonKey.length > 20 &&
+    !config.supabaseUrl.includes('PASTE_')
+  );
+};
 
-// Only allow safe formatting in published articles.
 function cleanContent(html) {
   const allowed = new Set([
     'P', 'H2', 'H3', 'STRONG', 'B', 'EM', 'I',
     'UL', 'OL', 'LI', 'A', 'BLOCKQUOTE', 'BR'
   ]);
 
-  const doc = new DOMParser().parseFromString(html || '', 'text/html');
+  const blocked = new Set([
+    'SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED',
+    'SVG', 'MATH', 'TEMPLATE', 'NOSCRIPT', 'FORM',
+    'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT', 'OPTION',
+    'VIDEO', 'AUDIO', 'SOURCE', 'CANVAS', 'LINK',
+    'META', 'BASE'
+  ]);
+
+  const doc = new DOMParser().parseFromString(
+    html || '',
+    'text/html'
+  );
 
   function cleanNode(node) {
-    [...node.childNodes].forEach(child => {
-      if (child.nodeType === Node.COMMENT_NODE) {
-        child.remove();
-        return;
+    if (node.nodeType === Node.COMMENT_NODE) {
+      node.remove();
+      return;
+    }
+
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+
+    if (blocked.has(node.tagName)) {
+      node.remove();
+      return;
+    }
+
+    // Clean children before unwrapping unsupported elements.
+    [...node.childNodes].forEach(cleanNode);
+
+    if (!allowed.has(node.tagName)) {
+      node.replaceWith(...node.childNodes);
+      return;
+    }
+
+    [...node.attributes].forEach(attribute => {
+      if (node.tagName !== 'A' || attribute.name !== 'href') {
+        node.removeAttribute(attribute.name);
       }
-
-      if (child.nodeType !== Node.ELEMENT_NODE) return;
-
-      if (!allowed.has(child.tagName)) {
-        child.replaceWith(...child.childNodes);
-        return;
-      }
-
-      [...child.attributes].forEach(attribute => {
-        if (child.tagName !== 'A' || attribute.name !== 'href') {
-          child.removeAttribute(attribute.name);
-        }
-      });
-
-      if (child.tagName === 'A') {
-        const href = child.getAttribute('href') || '';
-
-        try {
-          const url = new URL(href, window.location.origin);
-
-          if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) {
-            child.removeAttribute('href');
-          } else {
-            child.setAttribute('href', url.href);
-            child.setAttribute('target', '_blank');
-            child.setAttribute('rel', 'noopener noreferrer');
-          }
-        } catch {
-          child.removeAttribute('href');
-        }
-      }
-
-      cleanNode(child);
     });
+
+    if (node.tagName === 'A') {
+      const href = node.getAttribute('href') || '';
+
+      try {
+        const url = new URL(href, window.location.origin);
+
+        if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) {
+          node.removeAttribute('href');
+        } else {
+          node.setAttribute('href', url.href);
+          node.setAttribute('target', '_blank');
+          node.setAttribute('rel', 'noopener noreferrer');
+        }
+      } catch {
+        node.removeAttribute('href');
+      }
+    }
   }
 
-  cleanNode(doc.body);
+  [...doc.body.childNodes].forEach(cleanNode);
+
   return doc.body.innerHTML;
 }
 
@@ -94,19 +105,33 @@ function setMeta(name, content, property = false) {
   tag.setAttribute('content', content);
 }
 
+function setCanonical(url) {
+  let tag = document.querySelector('link[rel="canonical"]');
+
+  if (!tag) {
+    tag = document.createElement('link');
+    tag.setAttribute('rel', 'canonical');
+    document.head.appendChild(tag);
+  }
+
+  tag.setAttribute('href', url);
+}
+
 function showNotFound() {
   $('articleLoading').hidden = true;
   $('articleContent').hidden = true;
   $('articleError').hidden = false;
+
   document.title = 'Article not found | Amisa Studio';
 }
 
 async function loadArticle() {
   $('year').textContent = new Date().getFullYear();
 
-  // Read the slug from either URL format.
   const params = new URLSearchParams(window.location.search);
-  const pathParts = window.location.pathname.split('/').filter(Boolean);
+  const pathParts = window.location.pathname
+    .split('/')
+    .filter(Boolean);
 
   const slug = params.get('slug') ||
     (pathParts[0] === 'articles' ? pathParts[1] : null);
@@ -130,24 +155,35 @@ async function loadArticle() {
       .maybeSingle();
 
     if (error) throw error;
+
     if (!article) {
       showNotFound();
       return;
     }
 
     const title = article.title || 'Amisa Studio Guide';
-    const excerpt = article.excerpt || '';
+    const description = article.excerpt ||
+      `Read ${title} at Amisa Studio for helpful ideas and practical inspiration.`;
+
     const category = article.category || 'Lifestyle';
 
     document.title = `${title} | Amisa Studio`;
 
-    setMeta('description', excerpt);
+    setMeta('description', description);
     setMeta('og:title', title, true);
-    setMeta('og:description', excerpt, true);
+    setMeta('og:description', description, true);
+    setMeta('og:type', 'article', true);
+    setMeta('og:site_name', 'Amisa Studio', true);
     setMeta('og:url', window.location.href, true);
 
+    setMeta('twitter:card', 'summary_large_image');
+    setMeta('twitter:title', title);
+    setMeta('twitter:description', description);
+
+    setCanonical(window.location.href);
+
     $('articleTitle').textContent = title;
-    $('articleExcerpt').textContent = excerpt;
+    $('articleExcerpt').textContent = article.excerpt || '';
     $('articleCategory').textContent = category;
     $('articleBody').innerHTML = cleanContent(article.content);
 
@@ -174,8 +210,12 @@ async function loadArticle() {
         $('articleCover').src = data.publicUrl;
         $('articleCover').alt = title;
         $('articleCover').hidden = false;
+
         setMeta('og:image', data.publicUrl, true);
+        setMeta('twitter:image', data.publicUrl);
       }
+    } else {
+      $('articleCover').hidden = true;
     }
 
     $('articleLoading').hidden = true;
