@@ -837,3 +837,47 @@ h1,h2,h3{
     height: 230px;
   }
 }
+/* ACCESSIBILITY AND FINAL POLISH */
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #5A4038;
+  outline-offset: 3px;
+}
+
+/* Comfortable navigation on mobile */
+nav a {
+  display: inline-block;
+  padding: 8px 2px;
+}
+
+/* Better spacing between article paragraphs */
+.article-body p {
+  margin: 0 0 20px;
+}
+
+/* Responsive article images */
+.article-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+  border-radius: 12px;
+}
+
+/* Better mobile reading experience */
+@media (max-width: 600px) {
+  .article-body {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  nav {
+    row-gap: 8px;
+  }
+}
+
