@@ -7,7 +7,9 @@ let editingImage = '';
 
 const configured = () =>
   window.AMISA_CONFIG &&
+  typeof window.AMISA_CONFIG.supabaseUrl === 'string' &&
   window.AMISA_CONFIG.supabaseUrl.startsWith('https://') &&
+  typeof window.AMISA_CONFIG.supabaseAnonKey === 'string' &&
   window.AMISA_CONFIG.supabaseAnonKey.length > 20 &&
   !window.AMISA_CONFIG.supabaseUrl.includes('PASTE_');
 
@@ -42,6 +44,14 @@ function cleanContent(html) {
     'UL', 'OL', 'LI', 'A', 'BLOCKQUOTE', 'BR'
   ]);
 
+  const blocked = new Set([
+    'SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED',
+    'SVG', 'MATH', 'TEMPLATE', 'NOSCRIPT', 'FORM',
+    'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT', 'OPTION',
+    'VIDEO', 'AUDIO', 'SOURCE', 'CANVAS', 'LINK',
+    'META', 'BASE'
+  ]);
+
   const doc = new DOMParser().parseFromString(html, 'text/html');
 
   function cleanNode(node) {
@@ -53,7 +63,13 @@ function cleanContent(html) {
 
       if (child.nodeType !== Node.ELEMENT_NODE) return;
 
+      if (blocked.has(child.tagName)) {
+        child.remove();
+        return;
+      }
+
       if (!allowed.has(child.tagName)) {
+        cleanNode(child);
         child.replaceWith(...child.childNodes);
         return;
       }
@@ -120,6 +136,11 @@ async function checkSession() {
 $('loginForm').addEventListener('submit', async event => {
   event.preventDefault();
 
+  if (!db) {
+    message('loginMessage', 'Website configuration is not ready. Please refresh the page.');
+    return;
+  }
+
   message('loginMessage', 'Signing in...');
 
   const { error } = await db.auth.signInWithPassword({
@@ -137,7 +158,8 @@ $('loginForm').addEventListener('submit', async event => {
 });
 
 $('logout').addEventListener('click', async () => {
-  await db.auth.signOut();
+  if (db) await db.auth.signOut();
+
   $('dashboard').hidden = true;
   $('loginPanel').hidden = false;
   $('password').value = '';
@@ -355,11 +377,6 @@ $('publishButton').addEventListener('click', () => {
 
 $('clearButton').addEventListener('click', resetForm);
 
-$('articleList').addEventListener('click', async event => {
-  const button = event.target.closest('[data-delete]');
-  if (!button) return;
-});
-
 async function deleteArticle(id) {
   const article = articles.find(item => String(item.id) === String(id));
   if (!article) return;
@@ -402,6 +419,7 @@ document.querySelectorAll('.editor-toolbar button').forEach(button => {
 
       try {
         const parsed = new URL(url);
+
         if (!['http:', 'https:'].includes(parsed.protocol)) {
           alert('Please enter a valid web link.');
           return;
