@@ -11,11 +11,18 @@ const CATEGORIES = [
 
 const $ = id => document.getElementById(id);
 
-const configured = () =>
-  window.AMISA_CONFIG &&
-  window.AMISA_CONFIG.supabaseUrl.startsWith('https://') &&
-  window.AMISA_CONFIG.supabaseAnonKey.length > 20 &&
-  !window.AMISA_CONFIG.supabaseUrl.includes('PASTE_');
+const configured = () => {
+  const config = window.AMISA_CONFIG;
+
+  return Boolean(
+    config &&
+    typeof config.supabaseUrl === 'string' &&
+    config.supabaseUrl.startsWith('https://') &&
+    typeof config.supabaseAnonKey === 'string' &&
+    config.supabaseAnonKey.length > 20 &&
+    !config.supabaseUrl.includes('PASTE_')
+  );
+};
 
 function safe(s = '') {
   return String(s).replace(/[&<>"']/g, c => ({
@@ -25,6 +32,23 @@ function safe(s = '') {
     '"': '&quot;',
     "'": '&#39;'
   })[c]);
+}
+
+// VALIDATE EXTERNAL URLS
+function safeUrl(value) {
+  if (!value || typeof value !== 'string') return '';
+
+  try {
+    const url = new URL(value);
+
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+      return '';
+    }
+
+    return url.href;
+  } catch {
+    return '';
+  }
 }
 
 // CATEGORY DISPLAY
@@ -39,7 +63,7 @@ function drawCategories() {
 
   $('categoryFilter').innerHTML =
     '<option value="all">All categories</option>' +
-    CATEGORIES.map(c => `<option>${safe(c[0])}</option>`).join('');
+    CATEGORIES.map(c => `<option value="${safe(c[0])}">${safe(c[0])}</option>`).join('');
 
   document.querySelectorAll('[data-category]').forEach(button => {
     button.addEventListener('click', () => {
@@ -58,29 +82,38 @@ function renderProducts() {
 
   const rows = allProducts.filter(p =>
     (cat === 'all' || p.category === cat) &&
-    `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(q)
+    `${p.name || ''} ${p.description || ''} ${p.category || ''}`
+      .toLowerCase()
+      .includes(q)
   );
 
   $('productsGrid').innerHTML = rows.length
-    ? rows.map(p => `
-      <article class="product-card">
-        <div class="product-image">
-          ${p.image_url
-            ? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}" loading="lazy">`
-            : '✧'}
-        </div>
-        <div class="product-body">
-          <span class="tag">${safe(p.category)}</span>
-          <h3>${safe(p.name)}</h3>
-          <p>${safe(p.description)}</p>
-          <div class="product-foot">
-            <span class="price">${safe(p.price || 'See retailer')}</span>
-            <a class="button" href="${safe(p.affiliate_url)}"
-               target="_blank" rel="sponsored nofollow noopener">Shop now</a>
-          </div>
-        </div>
-      </article>
-    `).join('')
+    ? rows.map(p => {
+        const imageUrl = safeUrl(p.image_url);
+        const productUrl = safeUrl(p.affiliate_url);
+
+        return `
+          <article class="product-card">
+            <div class="product-image">
+              ${imageUrl
+                ? `<img src="${safe(imageUrl)}" alt="${safe(p.name)}" loading="lazy">`
+                : '✧'}
+            </div>
+            <div class="product-body">
+              <span class="tag">${safe(p.category)}</span>
+              <h3>${safe(p.name)}</h3>
+              <p>${safe(p.description)}</p>
+              <div class="product-foot">
+                <span class="price">${safe(p.price || 'See retailer')}</span>
+                ${productUrl
+                  ? `<a class="button" href="${safe(productUrl)}"
+                       target="_blank" rel="sponsored nofollow noopener">Shop now</a>`
+                  : '<span class="price">Link unavailable</span>'}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')
     : '<div class="empty">No products have been added to this collection yet. Please check back soon.</div>';
 }
 
@@ -108,9 +141,16 @@ async function loadProducts(db) {
 function articleImageUrl(db, path) {
   if (!path) return '';
 
-  return db.storage
-    .from('article-images')
-    .getPublicUrl(path).data.publicUrl;
+  try {
+    const result = db.storage
+      .from('article-images')
+      .getPublicUrl(path);
+
+    return safeUrl(result?.data?.publicUrl || '');
+  } catch (error) {
+    console.error('Article image error:', error);
+    return '';
+  }
 }
 
 function renderArticles(db, articles) {
@@ -137,7 +177,7 @@ function renderArticles(db, articles) {
         })
       : '';
 
-    const articleUrl = `/article.html?slug=${encodeURIComponent(article.slug)}`;
+    const articleUrl = `/article.html?slug=${encodeURIComponent(article.slug || '')}`;
 
     return `
       <article class="article-card">
@@ -205,15 +245,37 @@ async function initializeWebsite() {
     return;
   }
 
-  const db = window.supabase.createClient(
-    window.AMISA_CONFIG.supabaseUrl,
-    window.AMISA_CONFIG.supabaseAnonKey
-  );
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    $('productsGrid').innerHTML =
+      '<div class="empty">Product collections could not be loaded right now. Please try again later.</div>';
 
-  await Promise.all([
-    loadProducts(db),
-    loadArticles(db)
-  ]);
+    $('articlesGrid').innerHTML =
+      '<div class="empty">Our guides could not be loaded right now. Please try again later.</div>';
+
+    console.error('Supabase library is unavailable.');
+    return;
+  }
+
+  try {
+    const db = window.supabase.createClient(
+      window.AMISA_CONFIG.supabaseUrl,
+      window.AMISA_CONFIG.supabaseAnonKey
+    );
+
+    await Promise.all([
+      loadProducts(db),
+      loadArticles(db)
+    ]);
+
+  } catch (error) {
+    $('productsGrid').innerHTML =
+      '<div class="empty">Products could not be loaded right now. Please try again later.</div>';
+
+    $('articlesGrid').innerHTML =
+      '<div class="empty">Our guides could not be loaded right now. Please try again later.</div>';
+
+    console.error('Website initialization error:', error);
+  }
 }
 
 initializeWebsite();
