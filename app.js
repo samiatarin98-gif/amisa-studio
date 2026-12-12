@@ -75,6 +75,7 @@ function drawCategories() {
 
 // PRODUCT DISPLAY
 let allProducts = [];
+let allArticles = [];
 
 function renderProducts() {
   const q = $('search').value.toLowerCase();
@@ -128,6 +129,7 @@ async function loadProducts(db) {
 
     allProducts = data || [];
     renderProducts();
+    if ($('siteSearch') && !$('siteSearch').hidden) renderSiteSearch($('siteSearchInput').value);
 
   } catch (error) {
     $('productsGrid').innerHTML =
@@ -212,11 +214,13 @@ async function loadArticles(db) {
       .select('id,title,slug,category,excerpt,image_path,created_at,published_at')
       .eq('status', 'published')
       .order('published_at', { ascending: false })
-      .limit(6);
+      .limit(200);
 
     if (error) throw error;
 
-    renderArticles(db, data || []);
+    allArticles = data || [];
+    renderArticles(db, allArticles.slice(0, 6));
+    if ($('siteSearch') && !$('siteSearch').hidden) renderSiteSearch($('siteSearchInput').value);
 
   } catch (error) {
     grid.innerHTML =
@@ -226,9 +230,137 @@ async function loadArticles(db) {
   }
 }
 
+// CATEGORY DRAWER AND SITE-WIDE SEARCH
+function closeCategoryDrawer() {
+  const drawer = $('categoryDrawer');
+  const backdrop = $('drawerBackdrop');
+  const trigger = $('menuOpen');
+  if (!drawer || !backdrop) return;
+  drawer.classList.remove('is-open');
+  drawer.setAttribute('aria-hidden', 'true');
+  drawer.inert = true;
+  backdrop.hidden = true;
+  document.body.classList.remove('overlay-open');
+  if (trigger) trigger.setAttribute('aria-expanded', 'false');
+}
+
+function openCategoryDrawer() {
+  const drawer = $('categoryDrawer');
+  const backdrop = $('drawerBackdrop');
+  if (!drawer || !backdrop) return;
+  closeSiteSearch();
+  backdrop.hidden = false;
+  drawer.inert = false;
+  drawer.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => drawer.classList.add('is-open'));
+  document.body.classList.add('overlay-open');
+  $('menuOpen').setAttribute('aria-expanded', 'true');
+  $('menuClose').focus();
+}
+
+function closeSiteSearch() {
+  const overlay = $('siteSearch');
+  if (!overlay) return;
+  overlay.hidden = true;
+  document.body.classList.remove('overlay-open');
+  $('searchOpen').setAttribute('aria-expanded', 'false');
+}
+
+function openSiteSearch() {
+  closeCategoryDrawer();
+  const overlay = $('siteSearch');
+  overlay.hidden = false;
+  document.body.classList.add('overlay-open');
+  $('searchOpen').setAttribute('aria-expanded', 'true');
+  $('siteSearchInput').focus();
+  renderSiteSearch($('siteSearchInput').value);
+}
+
+function renderSiteSearch(rawQuery) {
+  const target = $('searchResults');
+  const query = String(rawQuery || '').trim().toLowerCase();
+  if (!target) return;
+  if (query.length < 2) {
+    target.innerHTML = '<p class="search-hint">Start typing to explore articles, products and categories.</p>';
+    return;
+  }
+
+  const categoryMatches = CATEGORIES.filter(([name, icon, desc]) =>
+    `${name} ${desc}`.toLowerCase().includes(query)
+  ).slice(0, 4);
+  const productMatches = allProducts.filter(product =>
+    `${product.name || ''} ${product.description || ''} ${product.category || ''}`.toLowerCase().includes(query)
+  ).slice(0, 5);
+  const articleMatches = allArticles.filter(article =>
+    `${article.title || ''} ${article.excerpt || ''} ${article.category || ''}`.toLowerCase().includes(query)
+  ).slice(0, 5);
+
+  const sections = [];
+  if (categoryMatches.length) {
+    sections.push(`<section class="search-result-group"><h3>Categories</h3>${categoryMatches.map(([name]) =>
+      `<a class="search-result" href="#products" data-search-category="${safe(name)}"><span><strong>${safe(name)}</strong><small>Browse this collection</small></span><span aria-hidden="true">↗</span></a>`
+    ).join('')}</section>`);
+  }
+  if (articleMatches.length) {
+    sections.push(`<section class="search-result-group"><h3>Articles &amp; guides</h3>${articleMatches.map(article => {
+      const url = `/article.html?slug=${encodeURIComponent(article.slug || '')}`;
+      return `<a class="search-result" href="${url}"><span><strong>${safe(article.title)}</strong><small>${safe(article.category || 'The Amisa Edit')}</small></span><span aria-hidden="true">↗</span></a>`;
+    }).join('')}</section>`);
+  }
+  if (productMatches.length) {
+    sections.push(`<section class="search-result-group"><h3>Products</h3>${productMatches.map(product =>
+      `<a class="search-result" href="#products" data-search-product="${safe(product.name || '')}"><span><strong>${safe(product.name || 'Product')}</strong><small>${safe(product.category || 'Product discovery')}</small></span><span aria-hidden="true">↗</span></a>`
+    ).join('')}</section>`);
+  }
+  target.innerHTML = sections.length ? sections.join('') : '<p class="search-hint">No matches yet. Try another word or category.</p>';
+}
+
+function initializeNavigationAndSearch() {
+  $('menuOpen').addEventListener('click', openCategoryDrawer);
+  $('menuClose').addEventListener('click', closeCategoryDrawer);
+  $('drawerBackdrop').addEventListener('click', closeCategoryDrawer);
+  $('searchOpen').addEventListener('click', openSiteSearch);
+  $('searchClose').addEventListener('click', closeSiteSearch);
+  $('siteSearchInput').addEventListener('input', event => renderSiteSearch(event.target.value));
+
+  $('categoryDrawer').querySelectorAll('[data-menu-category]').forEach(link => {
+    link.addEventListener('click', () => {
+      const category = link.dataset.menuCategory;
+      $('categoryFilter').value = category;
+      $('search').value = '';
+      renderProducts();
+      closeCategoryDrawer();
+    });
+  });
+
+  $('searchResults').addEventListener('click', event => {
+    const categoryLink = event.target.closest('[data-search-category]');
+    const productLink = event.target.closest('[data-search-product]');
+    if (categoryLink) {
+      $('categoryFilter').value = categoryLink.dataset.searchCategory;
+      $('search').value = '';
+      renderProducts();
+      closeSiteSearch();
+    } else if (productLink) {
+      $('categoryFilter').value = 'all';
+      $('search').value = productLink.dataset.searchProduct;
+      renderProducts();
+      closeSiteSearch();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeCategoryDrawer();
+      closeSiteSearch();
+    }
+  });
+}
+
 // INITIALIZE WEBSITE
 async function initializeWebsite() {
   drawCategories();
+  initializeNavigationAndSearch();
 
   $('search').addEventListener('input', renderProducts);
   $('categoryFilter').addEventListener('change', renderProducts);
