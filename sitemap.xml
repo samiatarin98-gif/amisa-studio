@@ -1,4 +1,4 @@
-```xml
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://amisa-studio.netlify.app/</loc></url>
@@ -53,4 +53,3 @@
   <url><loc>https://amisa-studio.netlify.app/articles/best-skincare-ingredients-for-every-skin-type</loc></url>
   <url><loc>https://amisa-studio.netlify.app/articles/5-things-to-consider-before-buying-sunscreen-for-oily-skin</loc></url>
 </urlset>
-```
