@@ -7,6 +7,9 @@
 <meta name="description" content="Amisa Studio — thoughtfully curated physical product finds and buying inspiration.">
 <meta name="p:domain_verify" content="5a1229bc1f9da40af369b4d117c1f4cf"/>
 <title>Amisa Studio | Curated Finds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:wght@400;500&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -25,30 +28,25 @@
 <div class="announcement">THOUGHTFUL FINDS · EVERYDAY DISCOVERIES · BUYING INSPIRATION</div>
 
 <div class="container">
-<header>
-<a class="brand" href="#home">
-<span class="logo">A</span>
-<span><b>Amisa Studio</b><small>CURATED FINDS & BUYING GUIDES</small></span>
-</a>
-<nav>
+<header class="public-masthead">
+<div class="masthead-kicker">THE AMISA EDIT</div>
+<a class="masthead-wordmark" href="#home" aria-label="Amisa Studio home">AMISA STUDIO</a>
+<nav class="masthead-nav" aria-label="Main navigation">
 <a href="#home">Home</a>
 <a href="#categories">Categories</a>
 <a href="#products">Discover</a>
-<a href="#articles">Guides</a>
+<a href="#articles">The Edit</a>
 <a href="#about">About</a>
 </nav>
 </header>
 
-<section class="hero" id="home">
-<div>
-<span class="eyebrow">A little inspiration for everyday life</span>
-<h1>Discover things<br><i>worth knowing.</i></h1>
-<p>Thoughtful product discoveries across beauty, style, home and everyday living — collected to help you compare options and choose with confidence.</p>
-<a class="button" href="#products">Explore the finds</a>
-</div>
-<div class="hero-art">
-<div class="orbit">✦</div>
-<span>GOOD FINDS<br>GOOD LIVING</span>
+<section class="hero" id="home" aria-label="Welcome to Amisa Studio">
+<img class="hero-image" src="hero-flower-vase.png" alt="White hydrangeas arranged in a glass vase on a marble table in a sunlit, elegant interior" fetchpriority="high">
+<div class="hero-copy">
+<span class="eyebrow">WELCOME TO AMISA STUDIO</span>
+<h1>Elevate Your<br>Everyday</h1>
+<p>Timeless finds. Thoughtful guides.<br>A more beautiful everyday.</p>
+<a class="button" href="#products">Explore the finds <span aria-hidden="true">→</span></a>
 </div>
 </section>
 
