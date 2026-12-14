@@ -9,6 +9,7 @@ let products = [];
 let categories = [];
 let editingImage = "";
 let editingProductImage = "";
+let editingProductImageUrl = "";
 let sectionCounter = 0;
 
 const CONTENT_MARKER = "AMISA_ARTICLE_V1:";
@@ -64,10 +65,7 @@ function cleanContent(html = "") {
     "META", "BASE"
   ]);
 
-  const doc = new DOMParser().parseFromString(
-    html,
-    "text/html"
-  );
+  const doc = new DOMParser().parseFromString(html, "text/html");
 
   function cleanNode(node) {
     [...node.childNodes].forEach(child => {
@@ -289,7 +287,7 @@ function renderArticles() {
           ${escapeHTML(article.category || "Lifestyle")}
           · ${escapeHTML(article.status || "draft")}
         </small>
-        <small>/${"articles"}/${escapeHTML(article.slug)}</small>
+        <small>/articles/${escapeHTML(article.slug)}</small>
       </div>
       <div class="admin-actions">
         <button type="button" data-edit-article="${escapeHTML(article.id)}">
@@ -366,26 +364,26 @@ function populateCategorySelects() {
 
   const active = categories.filter(item => item.is_active);
 
-  if (active.length) {
-    articleSelect.innerHTML = active.map(item => `
-      <option value="${escapeHTML(item.name)}">
-        ${escapeHTML(item.name)}
-      </option>
-    `).join("");
+  if (!active.length) return;
 
-    productSelect.innerHTML = active.map(item => `
-      <option value="${escapeHTML(item.id)}">
-        ${escapeHTML(item.name)}
-      </option>
-    `).join("");
+  articleSelect.innerHTML = active.map(item => `
+    <option value="${escapeHTML(item.name)}">
+      ${escapeHTML(item.name)}
+    </option>
+  `).join("");
 
-    if (active.some(item => item.name === previousArticle)) {
-      articleSelect.value = previousArticle;
-    }
+  productSelect.innerHTML = active.map(item => `
+    <option value="${escapeHTML(item.id)}">
+      ${escapeHTML(item.name)}
+    </option>
+  `).join("");
 
-    if (active.some(item => item.id === previousProduct)) {
-      productSelect.value = previousProduct;
-    }
+  if (active.some(item => item.name === previousArticle)) {
+    articleSelect.value = previousArticle;
+  }
+
+  if (active.some(item => item.id === previousProduct)) {
+    productSelect.value = previousProduct;
   }
 }
 
@@ -422,7 +420,7 @@ function renderProducts() {
   container.innerHTML = products.map(product => {
     const image = product.image_path
       ? getImageUrl(product.image_path, "product-images")
-      : product.image_url;
+      : product.image_url || "";
 
     return `
       <article class="admin-item editor-product-item">
@@ -467,9 +465,13 @@ function resetProductForm() {
   $("productStatus").value = "draft";
   $("productFeatured").checked = false;
   $("productImage").value = "";
+
   editingProductImage = "";
+  editingProductImageUrl = "";
+
   $("productFormHeading").textContent = "Add a product";
   $("productFormPanel").hidden = true;
+
   message("productFormMessage", "");
 }
 
@@ -492,9 +494,19 @@ function editProduct(id) {
 
   if (category) {
     $("productCategory").value = category.id;
+  } else if (product.category) {
+    const matchingCategory = categories.find(item =>
+      item.name === product.category
+    );
+
+    if (matchingCategory) {
+      $("productCategory").value = matchingCategory.id;
+    }
   }
 
   editingProductImage = product.image_path || "";
+  editingProductImageUrl = product.image_url || "";
+
   $("productImage").value = "";
   $("productFormHeading").textContent = "Edit product";
   $("productFormPanel").hidden = false;
@@ -566,7 +578,7 @@ $("productForm").addEventListener("submit", async event => {
       image_path: imagePath || null,
       image_url: imagePath
         ? getImageUrl(imagePath, "product-images")
-        : ""
+        : editingProductImageUrl
     };
 
     const id = $("productId").value;
@@ -622,13 +634,16 @@ function productOptions(selected = "") {
 }
 
 function productCheckboxes(selected = []) {
+  const selectedIds = (Array.isArray(selected) ? selected : [])
+    .map(String);
+
   return getSectionProducts().map(product => `
     <label class="editor-checkbox-label">
       <input
         type="checkbox"
         class="section-product-check"
         value="${escapeHTML(product.id)}"
-        ${selected.includes(product.id) ? "checked" : ""}
+        ${selectedIds.includes(String(product.id)) ? "checked" : ""}
       >
       ${escapeHTML(product.name)}
     </label>
@@ -636,16 +651,21 @@ function productCheckboxes(selected = []) {
 }
 
 function articleCheckboxes(selected = []) {
+  const selectedIds = (Array.isArray(selected) ? selected : [])
+    .map(String);
+
   return articles
-    .filter(item => item.status === "published" &&
-      String(item.id) !== String($("articleId").value))
+    .filter(item =>
+      item.status === "published" &&
+      String(item.id) !== String($("articleId").value)
+    )
     .map(article => `
       <label class="editor-checkbox-label">
         <input
           type="checkbox"
           class="section-article-check"
           value="${escapeHTML(article.id)}"
-          ${selected.includes(article.id) ? "checked" : ""}
+          ${selectedIds.includes(String(article.id)) ? "checked" : ""}
         >
         ${escapeHTML(article.title)}
       </label>
@@ -679,7 +699,37 @@ function addSection(type, data = {}) {
     `;
   }
 
-  if (type === "recommendations" || type === "review") {
+  if (type === "recommendations") {
+    const selectedProducts = data.productIds ||
+      (data.productId ? [data.productId] : []);
+
+    fields = `
+      <label>Section heading</label>
+      <input class="section-heading" type="text"
+        value="${escapeHTML(heading)}">
+
+      <label>Select recommended products</label>
+      <div class="section-product-checks">
+        ${productCheckboxes(selectedProducts)}
+      </div>
+
+      <label>Recommendation label</label>
+      <select class="section-label">
+        ${["Top Pick", "Best Value", "Best Overall", "Also Great", "Budget Pick", "Alternative"]
+          .map(label => `
+            <option ${data.label === label ? "selected" : ""}>
+              ${label}
+            </option>
+          `).join("")}
+      </select>
+
+      <label>Editorial verdict</label>
+      <textarea class="section-verdict" rows="3"
+        placeholder="Explain why these products are worth considering.">${escapeHTML(data.verdict || "")}</textarea>
+    `;
+  }
+
+  if (type === "review") {
     fields = `
       <label>Section heading</label>
       <input class="section-heading" type="text"
@@ -704,6 +754,12 @@ function addSection(type, data = {}) {
       <label>Editorial verdict</label>
       <textarea class="section-verdict" rows="3"
         placeholder="Explain why this product is worth considering.">${escapeHTML(data.verdict || "")}</textarea>
+
+      <label>Review content</label>
+      <div class="section-richtext"
+        contenteditable="true"
+        role="textbox"
+        aria-multiline="true">${cleanContent(data.content || "")}</div>
     `;
   }
 
@@ -720,7 +776,7 @@ function addSection(type, data = {}) {
 
       <label>Comparison notes</label>
       <textarea class="section-verdict" rows="3"
-        placeholder="Explain the key differences between these products.">${escapeHTML(data.verdict || "")}</textarea>
+        placeholder="Explain the key differences between these products.">${escapeHTML(data.verdict || data.content || "")}</textarea>
     `;
   }
 
@@ -728,7 +784,7 @@ function addSection(type, data = {}) {
     fields = `
       <label>Section heading</label>
       <input class="section-heading" type="text"
-        value="${escapeHTML(data.heading || "Further Research")}">
+        value="${escapeHTML(heading)}">
 
       <p>Select published articles to recommend.</p>
       <div class="section-article-checks">
@@ -741,7 +797,7 @@ function addSection(type, data = {}) {
     fields = `
       <label>Placement label</label>
       <input class="section-heading" type="text"
-        value="${escapeHTML(data.heading || "Advertisement")}">
+        value="${escapeHTML(heading)}">
 
       <label>Advertisement note</label>
       <textarea class="section-verdict" rows="3"
@@ -817,14 +873,24 @@ function readSections() {
   return [...$("sectionList").querySelectorAll(".editor-section-card")]
     .map(card => {
       const type = card.dataset.sectionType;
-      const heading = card.querySelector(".section-heading")?.value.trim() || "";
-      const content = card.querySelector(".section-richtext")
-        ? cleanContent(card.querySelector(".section-richtext").innerHTML)
+
+      const heading =
+        card.querySelector(".section-heading")?.value.trim() || "";
+
+      const richText = card.querySelector(".section-richtext");
+
+      const richContent = richText
+        ? cleanContent(richText.innerHTML)
         : "";
 
-      const verdict = card.querySelector(".section-verdict")?.value.trim() || "";
-      const productId = card.querySelector(".section-product")?.value || "";
-      const label = card.querySelector(".section-label")?.value || "";
+      const verdict =
+        card.querySelector(".section-verdict")?.value.trim() || "";
+
+      const productId =
+        card.querySelector(".section-product")?.value || "";
+
+      const label =
+        card.querySelector(".section-label")?.value || "";
 
       const productIds = [
         ...card.querySelectorAll(".section-product-check:checked")
@@ -834,15 +900,20 @@ function readSections() {
         ...card.querySelectorAll(".section-article-check:checked")
       ].map(input => input.value);
 
+      // The public renderer reads comparison notes from section.content.
+      const content = type === "comparison"
+        ? verdict
+        : richContent;
+
       return {
         type,
         heading,
         content,
         verdict,
         productId,
-        label,
         productIds,
-        articleIds
+        articleIds,
+        label
       };
     });
 }
@@ -863,6 +934,15 @@ function loadSections(content) {
 
       sections.forEach(section => {
         if (sectionNames[section.type]) {
+          // Older recommendation sections may have stored one productId.
+          if (
+            section.type === "recommendations" &&
+            !Array.isArray(section.productIds) &&
+            section.productId
+          ) {
+            section.productIds = [section.productId];
+          }
+
           addSection(section.type, section);
         }
       });
@@ -982,7 +1062,8 @@ function editArticle(id) {
 
   loadSections(article.content || "");
 
-  const isStructured = article.content?.startsWith(CONTENT_MARKER);
+  const isStructured =
+    article.content?.startsWith(CONTENT_MARKER);
 
   if (isStructured) {
     try {
@@ -991,6 +1072,7 @@ function editArticle(id) {
       );
 
       const type = documentData.articleType || "editorial";
+
       const radio = document.querySelector(
         `input[name="articleType"][value="${type}"]`
       );
@@ -1044,12 +1126,10 @@ function buildStructuredContent() {
     'input[name="articleType"]:checked'
   )?.value || "editorial";
 
-  const sections = readSections();
-
   return CONTENT_MARKER + JSON.stringify({
     version: 1,
     articleType,
-    sections
+    sections: readSections()
   });
 }
 
@@ -1080,7 +1160,7 @@ async function saveArticle(status) {
   message("formMessage", "Saving article...");
 
   try {
-    // Preserve existing slugs to protect existing article URLs.
+    // Existing article slugs are preserved to protect existing URLs.
     const slug = oldArticle?.slug ||
       await uniqueSlug(title, id);
 
@@ -1154,12 +1234,27 @@ $("previewButton").addEventListener("click", () => {
   const excerpt = $("excerpt").value.trim();
   const sections = readSections();
 
-  const sectionHtml = sections.map(section => `
-    <section>
-      <h2>${escapeHTML(section.heading || sectionNames[section.type])}</h2>
-      ${section.content || `<p>${escapeHTML(section.verdict || "")}</p>`}
-    </section>
-  `).join("");
+  const sectionHtml = sections.map(section => {
+    const heading = escapeHTML(
+      section.heading || sectionNames[section.type] || ""
+    );
+
+    const content = section.content
+      ? cleanContent(section.content)
+      : "";
+
+    const verdict = section.verdict
+      ? `<p>${escapeHTML(section.verdict)}</p>`
+      : "";
+
+    return `
+      <section>
+        <h2>${heading}</h2>
+        ${content}
+        ${verdict}
+      </section>
+    `;
+  }).join("");
 
   const preview = window.open("", "_blank");
 
@@ -1219,9 +1314,7 @@ async function deleteArticle(id) {
     return;
   }
 
-  // Do not remove the image from storage.
-  // Other references or backups may still depend on it.
-
+  // Keep stored images; other references or backups may depend on them.
   message("articleListMessage", "Article deleted.");
   await loadArticles();
 }
