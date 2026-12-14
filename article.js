@@ -195,6 +195,20 @@
     )];
   }
 
+  // Supports both the current productIds array
+  // and older sections containing a single productId.
+  function getSectionProductIds(section) {
+    const ids = Array.isArray(section.productIds)
+      ? [...section.productIds]
+      : [];
+
+    if (typeof section.productId === 'string') {
+      ids.push(section.productId);
+    }
+
+    return uniqueIds(ids);
+  }
+
   function reviewAnchor(productId) {
     return `amisa-review-${productId}`;
   }
@@ -209,13 +223,10 @@
     sections.forEach(section => {
       if (
         section.type === 'recommendations' ||
-        section.type === 'comparison'
+        section.type === 'comparison' ||
+        section.type === 'review'
       ) {
-        ids.push(...(section.productIds || []));
-      }
-
-      if (section.type === 'review' && section.productId) {
-        ids.push(section.productId);
+        ids.push(...getSectionProductIds(section));
       }
     });
 
@@ -499,7 +510,7 @@
         `;
 
       case 'recommendations': {
-        const selected = (section.productIds || [])
+        const selected = getSectionProductIds(section)
           .map(id => products.get(id))
           .filter(Boolean);
 
@@ -509,6 +520,12 @@
           <section class="amisa-article-section amisa-recommendations">
             ${heading || '<h2>Our recommendations</h2>'}
             ${copy}
+
+            ${section.verdict ? `
+              <p class="amisa-editorial-verdict">
+                ${escapeHTML(section.verdict)}
+              </p>
+            ` : ''}
 
             <div class="amisa-product-grid">
               ${selected.map(product => {
@@ -532,16 +549,28 @@
         return renderReview(db, section, products);
 
       case 'comparison': {
-        const selected = (section.productIds || [])
+        const selected = getSectionProductIds(section)
           .map(id => products.get(id))
           .filter(Boolean);
 
         if (!selected.length) return '';
 
+        // Older editor versions may save comparison notes
+        // in "verdict"; newer versions may use "content".
+        const comparisonNotes = section.verdict || '';
+
         return `
           <section class="amisa-article-section amisa-comparison-section">
             ${heading || '<h2>Compare our picks</h2>'}
+
+            ${comparisonNotes ? `
+              <p class="amisa-editorial-verdict">
+                ${escapeHTML(comparisonNotes)}
+              </p>
+            ` : ''}
+
             ${copy}
+
             ${renderComparison(selected)}
           </section>
         `;
@@ -575,15 +604,13 @@
     sections.forEach(section => {
       let ids = [];
 
+      // The drawer lists recommendations and reviews,
+      // not products appearing only in comparison tables.
       if (
         section.type === 'recommendations' ||
-        section.type === 'comparison'
+        section.type === 'review'
       ) {
-        ids = section.productIds || [];
-      }
-
-      if (section.type === 'review' && section.productId) {
-        ids = [section.productId];
+        ids = getSectionProductIds(section);
       }
 
       ids.forEach(id => {
@@ -701,11 +728,8 @@
 
     const reviewedProductIds = new Set(
       sections
-        .filter(section =>
-          section.type === 'review' &&
-          typeof section.productId === 'string'
-        )
-        .map(section => section.productId)
+        .filter(section => section.type === 'review')
+        .flatMap(section => getSectionProductIds(section))
     );
 
     const [products, articles] = await Promise.all([
