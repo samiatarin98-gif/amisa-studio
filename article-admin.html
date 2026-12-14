@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Article Manager | Amisa Studio</title>
+  <meta name="description" content="Amisa Studio editorial management workspace.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,100 +19,417 @@
   <script defer src="article-admin.js"></script>
 </head>
 
-<body>
+<body class="amisa-editor-body">
+
   <main class="admin-page article-admin-page">
 
-    <header class="article-admin-header">
-      <a class="article-admin-brand" href="index.html">
+    <!-- LOGIN -->
+    <section id="loginPanel" class="editor-login-panel">
+      <a class="article-admin-brand" href="/">
         <span class="admin-wordmark">AMISA STUDIO</span>
-        <small>ARTICLE MANAGER</small>
+        <small>EDITORIAL WORKSPACE</small>
       </a>
 
-      <a class="article-admin-back" href="/admin">
-        ← Back to product dashboard
-      </a>
-    </header>
+      <div class="editor-login-card">
+        <p class="editor-eyebrow">PRIVATE ACCESS</p>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage your articles and product recommendations.</p>
 
-    <section id="loginPanel">
-      <h2>Admin login</h2>
+        <form id="loginForm">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="username" required>
 
-      <form id="loginForm">
-        <label>Email</label>
-        <input id="email" type="email" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
 
-        <label>Password</label>
-        <input id="password" type="password" required>
-
-        <button type="submit">Sign in</button>
-        <p id="loginMessage"></p>
-      </form>
+          <button type="submit">Sign in</button>
+          <p id="loginMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
 
+    <!-- MAIN WORKSPACE -->
     <section id="dashboard" hidden>
 
-      <div class="admin-actions">
-        <h2>Manage articles</h2>
-        <button id="logout" type="button">Log out</button>
+      <header class="editor-topbar">
+        <a class="article-admin-brand" href="/">
+          <span class="admin-wordmark">AMISA STUDIO</span>
+          <small>EDITORIAL WORKSPACE</small>
+        </a>
+
+        <div class="editor-topbar-actions">
+          <a href="/admin" class="article-admin-back">
+            Product dashboard
+          </a>
+          <button id="logout" type="button" class="editor-logout">
+            Log out
+          </button>
+        </div>
+      </header>
+
+      <div class="editor-workspace">
+
+        <!-- NAVIGATION -->
+        <aside class="editor-sidebar">
+          <p class="editor-eyebrow">WORKSPACE</p>
+
+          <nav class="editor-navigation" aria-label="Editorial navigation">
+            <button type="button" class="editor-nav-item active" data-view="articlesView">
+              Articles
+            </button>
+
+            <button type="button" class="editor-nav-item" data-view="editorView">
+              New article
+            </button>
+
+            <button type="button" class="editor-nav-item" data-view="productsView">
+              Products
+            </button>
+
+            <button type="button" class="editor-nav-item" data-view="categoriesView">
+              Categories
+            </button>
+
+            <button type="button" class="editor-nav-item" data-view="adsView">
+              Advertisements
+            </button>
+
+            <button type="button" class="editor-nav-item" data-view="seoView">
+              SEO settings
+            </button>
+          </nav>
+
+          <div class="editor-sidebar-note">
+            <span>AMISA STUDIO</span>
+            <p>Independent editorial guides and considered finds.</p>
+          </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="editor-main">
+
+          <!-- ARTICLES VIEW -->
+          <section id="articlesView" class="editor-view">
+
+            <div class="editor-page-heading">
+              <div>
+                <p class="editor-eyebrow">YOUR PUBLICATION</p>
+                <h1>Articles</h1>
+                <p>Manage your published stories, drafts and buying guides.</p>
+              </div>
+
+              <button type="button" id="newArticleButton">
+                Create article
+              </button>
+            </div>
+
+            <div class="editor-list-toolbar">
+              <h2>Your library</h2>
+              <span id="articleCount"></span>
+            </div>
+
+            <p id="articleListMessage" role="status" aria-live="polite"></p>
+            <div id="articleList" class="editor-article-list"></div>
+
+          </section>
+
+          <!-- ARTICLE EDITOR VIEW -->
+          <section id="editorView" class="editor-view" hidden>
+
+            <div class="editor-page-heading">
+              <div>
+                <p class="editor-eyebrow">EDITORIAL DESK</p>
+                <h1 id="editorHeading">Create an article</h1>
+                <p>Build a regular editorial story or a detailed product buying guide.</p>
+              </div>
+
+              <button type="button" id="backToArticlesButton" class="editor-secondary-button">
+                Back to articles
+              </button>
+            </div>
+
+            <form id="articleForm">
+
+              <input type="hidden" id="articleId">
+
+              <!-- BASIC DETAILS -->
+              <section class="editor-panel">
+                <div class="editor-panel-heading">
+                  <div>
+                    <p class="editor-eyebrow">01 — ARTICLE DETAILS</p>
+                    <h2>Start with the essentials</h2>
+                  </div>
+                </div>
+
+                <label for="title">Article title</label>
+                <input
+                  id="title"
+                  type="text"
+                  required
+                  maxlength="180"
+                  placeholder="Enter your article title"
+                >
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                  <option value="Beauty & Skincare">Beauty &amp; Skincare</option>
+                  <option value="Fashion & Accessories">Fashion &amp; Accessories</option>
+                  <option value="Home Décor">Home Décor</option>
+                  <option value="Home & Kitchen">Home &amp; Kitchen</option>
+                  <option value="Electronics & Gadgets">Electronics &amp; Gadgets</option>
+                  <option value="Jewellery">Jewellery</option>
+                  <option value="Lifestyle">Lifestyle</option>
+                </select>
+
+                <label for="excerpt">Short description</label>
+                <textarea
+                  id="excerpt"
+                  rows="3"
+                  maxlength="300"
+                  required
+                  placeholder="A concise description for search results and article cards."
+                ></textarea>
+
+                <label for="image">Cover image</label>
+                <input
+                  id="image"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                >
+
+                <p class="editor-field-help">
+                  Leave the image empty when editing to keep the existing cover image.
+                </p>
+                <div id="coverPreview" class="editor-cover-preview"></div>
+              </section>
+
+              <!-- ARTICLE TYPE -->
+              <section class="editor-panel">
+                <div class="editor-panel-heading">
+                  <div>
+                    <p class="editor-eyebrow">02 — FORMAT</p>
+                    <h2>Choose your article format</h2>
+                  </div>
+                </div>
+
+                <div class="editor-format-options">
+                  <label class="editor-format-option">
+                    <input type="radio" name="articleType" value="editorial" checked>
+                    <span>
+                      <strong>Editorial article</strong>
+                      <small>For ordinary articles, inspiration and advice.</small>
+                    </span>
+                  </label>
+
+                  <label class="editor-format-option">
+                    <input type="radio" name="articleType" value="buying-guide">
+                    <span>
+                      <strong>Buying guide</strong>
+                      <small>For researched product recommendations and comparisons.</small>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- SECTION BUILDER -->
+              <section class="editor-panel">
+                <div class="editor-panel-heading">
+                  <div>
+                    <p class="editor-eyebrow">03 — CONTENT BUILDER</p>
+                    <h2>Build your story</h2>
+                    <p>Add only the sections your article needs. Arrange them in your preferred order.</p>
+                  </div>
+                </div>
+
+                <div class="editor-section-toolbar">
+                  <span>ADD A SECTION</span>
+
+                  <button type="button" data-add-section="intro">Introduction</button>
+                  <button type="button" data-add-section="methodology">Research &amp; methodology</button>
+                  <button type="button" data-add-section="recommendations">Recommendations</button>
+                  <button type="button" data-add-section="review">Product review</button>
+                  <button type="button" data-add-section="comparison">Comparison</button>
+                  <button type="button" data-add-section="buying-advice">Buying advice</button>
+                  <button type="button" data-add-section="further-research">Further Research</button>
+                  <button type="button" data-add-section="advertisement">Advertisement</button>
+                  <button type="button" data-add-section="custom">Custom section</button>
+                </div>
+
+                <div id="sectionList" class="editor-section-list">
+                  <div class="editor-empty-sections">
+                    <p>Your article sections will appear here.</p>
+                    <small>Choose a section above to begin building your article.</small>
+                  </div>
+                </div>
+
+                <p class="editor-field-help">
+                  Sections are optional. You can build a simple article without adding any product recommendations.
+                </p>
+              </section>
+
+              <!-- ACTIONS -->
+              <section class="editor-publish-panel">
+                <div>
+                  <p class="editor-eyebrow">READY WHEN YOU ARE</p>
+                  <h2>Save your work</h2>
+                  <p>Your draft can be edited before publication.</p>
+                </div>
+
+                <div class="editor-publish-actions">
+                  <button type="button" id="previewButton" class="editor-secondary-button">
+                    Preview
+                  </button>
+
+                  <button type="button" id="clearButton" class="editor-secondary-button">
+                    Clear form
+                  </button>
+
+                  <button type="submit" id="draftButton">
+                    Save draft
+                  </button>
+
+                  <button type="button" id="publishButton">
+                    Publish article
+                  </button>
+                </div>
+
+                <p id="formMessage" role="status" aria-live="polite"></p>
+              </section>
+
+            </form>
+          </section>
+
+          <!-- PRODUCTS VIEW -->
+          <section id="productsView" class="editor-view" hidden>
+
+            <div class="editor-page-heading">
+              <div>
+                <p class="editor-eyebrow">REUSABLE LIBRARY</p>
+                <h1>Products</h1>
+                <p>Manage products once and use them across multiple buying guides.</p>
+              </div>
+
+              <button type="button" id="newProductButton">
+                Add product
+              </button>
+            </div>
+
+            <div id="productFormPanel" class="editor-panel" hidden>
+              <h2 id="productFormHeading">Add a product</h2>
+
+              <form id="productForm">
+                <input type="hidden" id="productId">
+
+                <label for="productName">Product name</label>
+                <input id="productName" type="text" required>
+
+                <label for="productDescription">Description</label>
+                <textarea id="productDescription" rows="3"></textarea>
+
+                <label for="productCategory">Category</label>
+                <select id="productCategory"></select>
+
+                <label for="productPrice">Price</label>
+                <input id="productPrice" type="text" placeholder="e.g. 49.99">
+
+                <label for="productCurrency">Currency</label>
+                <input id="productCurrency" type="text" value="USD" maxlength="3">
+
+                <label for="productAffiliateUrl">Retailer or affiliate URL</label>
+                <input id="productAffiliateUrl" type="url" required placeholder="https://">
+
+                <label for="productImage">Product image</label>
+                <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp">
+
+                <label for="productStatus">Status</label>
+                <select id="productStatus">
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                </select>
+
+                <label class="editor-checkbox-label">
+                  <input id="productFeatured" type="checkbox">
+                  Featured product
+                </label>
+
+                <div class="editor-publish-actions">
+                  <button type="submit" id="saveProductButton">Save product</button>
+                  <button type="button" id="cancelProductButton" class="editor-secondary-button">Cancel</button>
+                </div>
+
+                <p id="productFormMessage" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <p id="productListMessage" role="status" aria-live="polite"></p>
+            <div id="productList" class="editor-product-list"></div>
+
+          </section>
+
+          <!-- CATEGORIES VIEW -->
+          <section id="categoriesView" class="editor-view" hidden>
+            <div class="editor-page-heading">
+              <div>
+                <p class="editor-eyebrow">CONTENT ORGANISATION</p>
+                <h1>Categories</h1>
+                <p>Manage the categories used across your publication.</p>
+              </div>
+            </div>
+
+            <div id="categoryList" class="editor-panel"></div>
+            <p id="categoryMessage" role="status" aria-live="polite"></p>
+          </section>
+
+          <!-- ADVERTISEMENTS VIEW -->
+          <section id="adsView" class="editor-view" hidden>
+            <div class="editor-page-heading">
+              <div>
+                <p class="editor-eyebrow">MONETISATION</p>
+                <h1>Advertisements</h1>
+                <p>Manage optional advertisement placements in your articles.</p>
+              </div>
+            </div>
+
+            <div class="editor-panel">
+              <h2>Article advertisement placements</h2>
+              <p>
+                Advertisement sections can be added individually inside the article builder.
+                They are optional and do not appear unless you add them.
+              </p>
+              <p class="editor-field-help">
+                No separate advertising account or advertising database is connected yet.
+              </p>
+            </div>
+          </section>
+
+          <!-- SEO VIEW -->
+          <section id="seoView" class="editor-view" hidden>
+            <div class="editor-page-heading">
+              <div>
+                <p class="editor-eyebrow">SEARCH VISIBILITY</p>
+                <h1>SEO settings</h1>
+                <p>Prepare articles for search engines and social sharing.</p>
+              </div>
+            </div>
+
+            <div class="editor-panel">
+              <h2>Article search appearance</h2>
+              <p>
+                The current article database uses the title and short description
+                for its basic search metadata.
+              </p>
+              <p class="editor-field-help">
+                Additional SEO fields will only be introduced after their storage
+                method has been safely designed.
+              </p>
+            </div>
+          </section>
+
+        </div>
       </div>
-
-      <form id="articleForm">
-        <input type="hidden" id="articleId">
-
-        <label for="title">Article title</label>
-        <input id="title" type="text" required placeholder="Enter article title">
-
-        <label for="category">Category</label>
-        <select id="category">
-          <option>Beauty &amp; Skincare</option>
-          <option>Fashion &amp; Accessories</option>
-          <option>Home Décor</option>
-          <option>Home &amp; Kitchen</option>
-          <option>Electronics &amp; Gadgets</option>
-          <option>Jewellery</option>
-          <option>Lifestyle</option>
-        </select>
-
-        <label for="excerpt">Short description</label>
-        <textarea id="excerpt" rows="3" required placeholder="A short introduction for article cards"></textarea>
-
-        <label for="image">Cover image</label>
-        <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
-
-        <label>Article content</label>
-
-        <div class="editor-toolbar">
-          <button type="button" data-command="bold"><b>B</b></button>
-          <button type="button" data-command="italic"><i>I</i></button>
-          <button type="button" data-command="formatBlock" data-value="h2">Heading</button>
-          <button type="button" data-command="formatBlock" data-value="h3">Subheading</button>
-          <button type="button" data-command="insertUnorderedList">Bullet list</button>
-          <button type="button" data-command="insertOrderedList">Numbered list</button>
-          <button type="button" data-command="createLink">Add link</button>
-        </div>
-
-        <div
-          id="editor"
-          contenteditable="true"
-          role="textbox"
-          aria-multiline="true"
-          class="article-editor"
-        ></div>
-
-        <div class="admin-actions">
-          <button type="submit" id="draftButton">Save draft</button>
-          <button type="button" id="publishButton">Publish article</button>
-          <button type="button" id="clearButton">Clear form</button>
-        </div>
-
-        <p id="formMessage"></p>
-      </form>
-
-      <hr>
-
-      <h2>Your articles</h2>
-      <div id="articleList"></div>
-
     </section>
+
   </main>
+
 </body>
 </html>
