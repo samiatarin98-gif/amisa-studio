@@ -1322,3 +1322,1894 @@ body.overlay-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .category-drawer,.drawer-backdrop{transition:none}
 }
+
+/* =========================================
+   AMISA STUDIO — EDITORIAL ARTICLE MANAGER
+   Scoped styles: existing public design stays intact
+========================================= */
+
+.article-admin-page {
+  max-width: 1440px;
+  margin: 30px auto;
+  padding: 24px;
+  font-family: "Lora", Georgia, serif;
+}
+
+.article-admin-page,
+.article-admin-page * {
+  box-sizing: border-box;
+}
+
+.article-admin-page h1,
+.article-admin-page h2,
+.article-admin-page h3,
+.article-admin-page h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  color: #000;
+}
+
+.article-admin-page button,
+.article-admin-page input,
+.article-admin-page select,
+.article-admin-page textarea {
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.article-admin-page .dashboard {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.article-admin-page .editor-sidebar {
+  position: sticky;
+  top: 20px;
+  padding: 22px 16px;
+  background: #f8f5f0;
+  border: 1px solid #e5e5e5;
+}
+
+.article-admin-page .editor-sidebar h2 {
+  margin: 0 0 24px;
+  font-size: 23px;
+}
+
+.article-admin-page .editor-nav {
+  display: grid;
+  gap: 5px;
+}
+
+.article-admin-page .editor-nav-item {
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  background: transparent;
+  color: #333;
+  border: 0;
+  border-bottom: 1px solid #e8e4df;
+  border-radius: 0;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.article-admin-page .editor-nav-item:hover,
+.article-admin-page .editor-nav-item.active {
+  background: #eae3dc;
+  color: #000;
+}
+
+.article-admin-page .editor-main {
+  min-width: 0;
+}
+
+.article-admin-page .editor-view {
+  display: block;
+}
+
+.article-admin-page .editor-view[hidden],
+.article-admin-page [hidden] {
+  display: none !important;
+}
+
+.article-admin-page .admin-card {
+  padding: clamp(18px, 3vw, 34px);
+  margin: 0 0 22px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.article-admin-page .dashboard-head {
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article-admin-page .dashboard-head h2 {
+  font-size: 30px;
+}
+
+.article-admin-page .muted {
+  color: #777;
+  line-height: 1.7;
+}
+
+.article-admin-page label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #333;
+  font: 500 10px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.article-admin-page input,
+.article-admin-page select,
+.article-admin-page textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 12px 13px;
+  background: #fff;
+  border: 1px solid #dedbd7;
+  border-radius: 0;
+  color: #222;
+  font-size: 12px;
+}
+
+.article-admin-page textarea {
+  min-height: 125px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.article-admin-page input:focus,
+.article-admin-page select:focus,
+.article-admin-page textarea:focus {
+  outline: 2px solid #b99b91;
+  outline-offset: 2px;
+}
+
+.article-admin-page button {
+  min-height: 39px;
+  padding: 10px 15px;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.article-admin-page button:hover {
+  background: #444;
+  border-color: #444;
+}
+
+.article-admin-page button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.article-admin-page .button-secondary,
+.article-admin-page .editor-nav-item {
+  background: #fff;
+  color: #222;
+}
+
+.article-admin-page .button-secondary:hover {
+  background: #f5f5f5;
+  color: #000;
+}
+
+.article-admin-page .form-actions,
+.article-admin-page .editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.article-admin-page .message {
+  margin-top: 12px;
+  color: #333;
+  font: 11px/1.6 "Montserrat", Arial, sans-serif;
+}
+
+.article-admin-page .notice {
+  padding: 15px 17px;
+  background: #f8f5f0;
+  border: 1px solid #e5e5e5;
+  border-radius: 0;
+  color: #444;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Article type */
+
+.article-admin-page .article-type-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0 24px;
+}
+
+.article-admin-page .article-type-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  cursor: pointer;
+}
+
+.article-admin-page .article-type-options input {
+  width: auto;
+  min-height: auto;
+  accent-color: #000;
+}
+
+/* Cover preview */
+
+.article-admin-page .cover-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  margin-top: 15px;
+  object-fit: contain;
+  background: #f5f5f5;
+}
+
+/* Article section builder */
+
+.article-admin-page .section-builder {
+  margin-top: 30px;
+}
+
+.article-admin-page .section-builder h3 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.article-admin-page .section-add-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 24px;
+}
+
+.article-admin-page .section-add-buttons button {
+  background: #fff;
+  color: #222;
+  border-color: #d8d3cd;
+}
+
+.article-admin-page .section-add-buttons button:hover {
+  background: #f2ece6;
+}
+
+.article-admin-page .section-list {
+  display: grid;
+  gap: 16px;
+}
+
+.article-admin-page .editor-section-card {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dedbd7;
+}
+
+.article-admin-page .editor-section-card h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.article-admin-page .editor-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article-admin-page .editor-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.article-admin-page .editor-section-actions button {
+  min-height: 30px;
+  padding: 6px 9px;
+  background: #f5f5f5;
+  border-color: #ddd;
+  color: #222;
+  font-size: 8px;
+}
+
+.article-admin-page .editor-section-actions button:hover {
+  background: #e8e4df;
+}
+
+.article-admin-page .editor-section-actions button[data-remove-section] {
+  color: #9b3d36;
+}
+
+.article-admin-page .editor-section-card .section-content {
+  margin-top: 15px;
+}
+
+.article-admin-page .editor-section-card .section-content textarea {
+  min-height: 150px;
+}
+
+.article-admin-page .editor-section-card .section-product-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.article-admin-page .editor-section-card .section-product-list label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 10px;
+  background: #f8f5f0;
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.article-admin-page .editor-section-card .section-product-list input {
+  width: auto;
+  min-height: auto;
+  accent-color: #000;
+}
+
+/* Article list */
+
+.article-admin-page .admin-item {
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.article-admin-page .admin-info b {
+  font: 400 17px/1.4 "Playfair Display", Georgia, serif;
+}
+
+.article-admin-page .admin-actions button {
+  min-height: 32px;
+  background: #fff;
+  color: #222;
+  border: 1px solid #ddd;
+}
+
+.article-admin-page .admin-actions button:hover {
+  background: #f2ece6;
+}
+
+.article-admin-page .admin-actions .delete {
+  color: #9b3d36;
+}
+
+/* Product library */
+
+.article-admin-page .product-library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.article-admin-page .product-library-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.article-admin-page .product-library-item img {
+  width: 75px;
+  height: 85px;
+  object-fit: cover;
+  background: #f5f5f5;
+}
+
+.article-admin-page .product-library-item h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+}
+
+.article-admin-page .product-library-item p {
+  margin: 0;
+  color: #666;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PUBLIC BUYING GUIDE AND EDITORIAL CONTENT
+========================================= */
+
+.article-body .amisa-article-section {
+  margin: 48px 0;
+}
+
+.article-body .amisa-article-section > h2 {
+  margin: 0 0 20px;
+  font: 400 clamp(27px, 3.5vw, 38px)/1.2 "Cormorant Garamond", Georgia, serif;
+  color: #000;
+}
+
+.article-body .amisa-section-copy {
+  color: #333;
+  font: 400 16px/1.9 "Lora", Georgia, serif;
+}
+
+.article-body .amisa-section-copy p {
+  margin: 0 0 18px;
+}
+
+.article-body .amisa-editorial-verdict {
+  padding: 16px 20px;
+  margin: 18px 0;
+  background: #f5f5f5;
+  border-left: 2px solid #000;
+  color: #222;
+  font: italic 17px/1.7 "Cormorant Garamond", Georgia, serif;
+}
+
+/* Product recommendations */
+
+.article-body .amisa-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 25px 0;
+}
+
+.article-body .amisa-product-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+}
+
+.article-body .amisa-product-image-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.article-body .amisa-product-image {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.article-body .amisa-product-card-content {
+  padding: 18px;
+}
+
+.article-body .amisa-product-card h3 {
+  margin: 6px 0 12px;
+  font: 400 23px/1.3 "Cormorant Garamond", Georgia, serif;
+  color: #000;
+}
+
+.article-body .amisa-product-card p {
+  color: #444;
+  font: 400 13px/1.7 "Lora", Georgia, serif;
+}
+
+.article-body .amisa-product-label {
+  margin: 0 0 7px;
+  color: #777;
+  font: 500 9px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.article-body .amisa-product-price {
+  margin-top: 15px;
+  color: #000;
+  font: 500 12px/1.5 "Montserrat", Arial, sans-serif;
+}
+
+.article-body .amisa-product-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 18px;
+  background: #000;
+  color: #fff;
+  font: 500 9px/1.4 "Montserrat", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.article-body .amisa-product-link:hover {
+  background: #444;
+  color: #fff;
+}
+
+/* Individual product reviews */
+
+.article-body .amisa-review-section {
+  padding-top: 28px;
+  border-top: 1px solid #e5e5e5;
+  scroll-margin-top: 30px;
+}
+
+.article-body .amisa-review-section .amisa-product-card {
+  display: grid;
+  grid-template-columns: minmax(180px, .8fr) 1.2fr;
+  margin: 20px 0;
+}
+
+.article-body .amisa-review-section .amisa-product-image-wrap {
+  height: 100%;
+  min-height: 220px;
+  aspect-ratio: auto;
+}
+
+.article-body .amisa-review-section .amisa-product-card-content {
+  align-self: center;
+}
+
+/* Product comparison */
+
+.article-body .amisa-comparison-wrap {
+  width: 100%;
+  margin: 24px 0;
+  overflow-x: auto;
+  border: 1px solid #e5e5e5;
+}
+
+.article-body .amisa-comparison-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  background: #fff;
+  font: 12px/1.7 "Lora", Georgia, serif;
+}
+
+.article-body .amisa-comparison-table th,
+.article-body .amisa-comparison-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body .amisa-comparison-table th {
+  background: #f5f5f5;
+  color: #000;
+  font: 500 9px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.article-body .amisa-comparison-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Further research */
+
+.article-body .amisa-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.article-body .amisa-related-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  color: #000;
+  text-decoration: none;
+}
+
+.article-body .amisa-related-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.article-body .amisa-related-card-content {
+  padding: 17px;
+}
+
+.article-body .amisa-related-card h3 {
+  margin: 0 0 9px;
+  font: 400 21px/1.3 "Cormorant Garamond", Georgia, serif;
+}
+
+.article-body .amisa-related-card p {
+  color: #555;
+  font: 12px/1.7 "Lora", Georgia, serif;
+}
+
+.article-body .amisa-related-card span {
+  display: inline-block;
+  margin-top: 8px;
+  font: 500 9px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Advertisement placeholder */
+
+.article-body .amisa-ad-placeholder {
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 42px 0;
+  padding: 24px;
+  border: 1px dashed #cfcfcf;
+  background: #fafafa;
+  text-align: center;
+}
+
+.article-body .amisa-ad-placeholder h2 {
+  margin: 0;
+  font: 400 20px "Cormorant Garamond", Georgia, serif;
+}
+
+.article-body .amisa-ad-placeholder p {
+  margin: 0;
+  color: #888;
+  font: 9px "Montserrat", Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   SEE ALL OUR PICKS — FLOATING DRAWER
+========================================= */
+
+.amisa-picks-drawer {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "Lora", Georgia, serif;
+}
+
+.amisa-picks-toggle {
+  max-width: 190px;
+  padding: 15px 17px;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font: 500 9px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.amisa-picks-panel {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 31;
+  width: min(390px, 88vw);
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 25px;
+  background: #fff;
+  border-right: 1px solid #e5e5e5;
+  box-shadow: 10px 0 40px rgba(0,0,0,.12);
+}
+
+.amisa-picks-panel[hidden] {
+  display: none !important;
+}
+
+.amisa-picks-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.amisa-picks-panel-header h2 {
+  margin: 0;
+  font: 400 30px "Cormorant Garamond", Georgia, serif;
+  color: #000;
+}
+
+.amisa-picks-panel .amisa-picks-close {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #000;
+  font: 300 28px Georgia, serif;
+}
+
+.amisa-picks-list {
+  display: grid;
+  gap: 0;
+}
+
+.amisa-pick-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e5e5e5;
+  color: #000;
+  text-decoration: none;
+}
+
+.amisa-pick-item img {
+  width: 65px;
+  height: 72px;
+  margin: 0;
+  flex: none;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.amisa-pick-item span {
+  display: grid;
+  gap: 5px;
+}
+
+.amisa-pick-item small {
+  color: #777;
+  font: 500 8px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.amisa-pick-item strong {
+  font: 400 17px/1.3 "Cormorant Garamond", Georgia, serif;
+}
+
+/* Responsive layouts */
+
+@media(max-width:900px) {
+  .article-admin-page .dashboard {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .article-admin-page .product-library-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:680px) {
+  .article-admin-page {
+    margin: 15px auto;
+    padding: 12px;
+  }
+
+  .article-admin-page .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .article-admin-page .editor-sidebar {
+    position: static;
+    padding: 12px;
+  }
+
+  .article-admin-page .editor-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .article-admin-page .editor-nav-item {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border: 1px solid #e5e5e5;
+  }
+
+  .article-admin-page .dashboard-head h2 {
+    font-size: 25px;
+  }
+
+  .article-body .amisa-product-grid,
+  .article-body .amisa-related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .article-body .amisa-review-section .amisa-product-card {
+    grid-template-columns: 1fr;
+  }
+
+  .article-body .amisa-review-section .amisa-product-image-wrap {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .amisa-picks-drawer {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+
+  .amisa-picks-toggle {
+    writing-mode: horizontal-tb;
+    transform: none;
+    padding: 13px 16px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.18);
+  }
+
+  .amisa-picks-panel {
+    inset: auto 0 0;
+    width: 100%;
+    height: min(78dvh, 650px);
+    border: 0;
+    border-top: 1px solid #e5e5e5;
+    box-shadow: 0 -10px 40px rgba(0,0,0,.12);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .article-admin-page *,
+  .article-body * {
+    scroll-behavior: auto;
+    transition: none !important;
+  }
+}
+
+
+
+/* =========================================
+   AMISA STUDIO — EDITORIAL ARTICLE MANAGER
+   Matched to the actual Article Manager HTML
+========================================= */
+
+.article-admin-page {
+  max-width: 1440px;
+  margin: 30px auto;
+  padding: 24px;
+  color: #222;
+  font-family: "Lora", Georgia, serif;
+}
+
+.article-admin-page,
+.article-admin-page * {
+  box-sizing: border-box;
+}
+
+/* Typography */
+
+.article-admin-page h1,
+.article-admin-page h2,
+.article-admin-page h3,
+.article-admin-page h4 {
+  color: #000;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+}
+
+.article-admin-page p {
+  line-height: 1.7;
+}
+
+.article-admin-page .editor-eyebrow {
+  color: #777;
+  font: 500 9px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+/* Login */
+
+.article-admin-page .editor-login-panel {
+  max-width: 500px;
+  margin: 55px auto;
+}
+
+.article-admin-page .article-admin-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 35px;
+  color: #000;
+  text-decoration: none;
+}
+
+.article-admin-page .admin-wordmark {
+  font: 400 clamp(35px, 6vw, 54px)/1 "Bodoni Moda", Georgia, serif;
+  letter-spacing: .02em;
+}
+
+.article-admin-page .article-admin-brand small {
+  color: #777;
+  font: 500 9px "Montserrat", Arial, sans-serif;
+  letter-spacing: .2em;
+}
+
+.article-admin-page .editor-login-card {
+  padding: 35px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+}
+
+.article-admin-page .editor-login-card h1 {
+  font-size: 32px;
+}
+
+.article-admin-page .editor-login-card > p:not(.editor-eyebrow) {
+  color: #666;
+  font-size: 13px;
+}
+
+/* Top navigation */
+
+.article-admin-page .editor-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0 25px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article-admin-page .editor-topbar .article-admin-brand {
+  align-items: flex-start;
+  margin: 0;
+}
+
+.article-admin-page .editor-topbar .admin-wordmark {
+  font-size: 30px;
+}
+
+.article-admin-page .editor-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.article-admin-page .article-admin-back {
+  color: #333;
+  font: 500 9px "Montserrat", Arial, sans-serif;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Main workspace */
+
+.article-admin-page #dashboard {
+  display: block;
+}
+
+.article-admin-page #dashboard[hidden] {
+  display: none !important;
+}
+
+.article-admin-page .editor-workspace {
+  display: grid;
+  grid-template-columns: 225px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+.article-admin-page .editor-sidebar {
+  position: sticky;
+  top: 20px;
+  padding: 22px 16px;
+  background: #f8f5f0;
+  border: 1px solid #e5e5e5;
+}
+
+.article-admin-page .editor-navigation {
+  display: grid;
+  gap: 5px;
+}
+
+.article-admin-page .editor-nav-item {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-bottom: 1px solid #e5e5e5;
+  background: transparent;
+  color: #333;
+  text-align: left;
+  font: 500 9px "Montserrat", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.article-admin-page .editor-nav-item:hover,
+.article-admin-page .editor-nav-item.active {
+  background: #eae3dc;
+  color: #000;
+}
+
+.article-admin-page .editor-sidebar-note {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #ddd;
+  color: #777;
+  font-size: 11px;
+}
+
+.article-admin-page .editor-sidebar-note span {
+  font: 500 9px "Montserrat", Arial, sans-serif;
+  letter-spacing: .15em;
+}
+
+.article-admin-page .editor-main {
+  min-width: 0;
+}
+
+.article-admin-page .editor-view[hidden],
+.article-admin-page [hidden] {
+  display: none !important;
+}
+
+/* Page headings */
+
+.article-admin-page .editor-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article-admin-page .editor-page-heading h1 {
+  margin: 8px 0;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.article-admin-page .editor-page-heading p:not(.editor-eyebrow) {
+  margin: 5px 0;
+  color: #666;
+  font-size: 12px;
+}
+
+.article-admin-page .editor-list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0 15px;
+}
+
+.article-admin-page .editor-list-toolbar h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.article-admin-page #articleCount {
+  color: #777;
+  font: 10px "Montserrat", Arial, sans-serif;
+}
+
+/* Panels and forms */
+
+.article-admin-page .editor-panel {
+  padding: clamp(18px, 3vw, 32px);
+  margin: 0 0 22px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+}
+
+.article-admin-page .editor-panel-heading {
+  margin-bottom: 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.article-admin-page .editor-panel-heading h2 {
+  margin: 7px 0;
+  font-size: 25px;
+}
+
+.article-admin-page label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #333;
+  font: 500 9px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.article-admin-page input:not([type="checkbox"]):not([type="radio"]),
+.article-admin-page select,
+.article-admin-page textarea {
+  display: block;
+  width: 100%;
+  min-height: 43px;
+  padding: 12px 13px;
+  border: 1px solid #dedbd7;
+  border-radius: 0;
+  background: #fff;
+  color: #222;
+  font: 12px "Montserrat", Arial, sans-serif;
+}
+
+.article-admin-page textarea {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.article-admin-page input:focus,
+.article-admin-page select:focus,
+.article-admin-page textarea:focus,
+.article-admin-page .section-richtext:focus {
+  outline: 2px solid #b99b91;
+  outline-offset: 2px;
+}
+
+.article-admin-page .editor-field-help {
+  color: #777;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.article-admin-page .editor-cover-preview {
+  margin-top: 14px;
+}
+
+.article-admin-page .editor-cover-preview img {
+  display: block;
+  max-width: 220px;
+  max-height: 300px;
+  object-fit: contain;
+}
+
+/* Article format */
+
+.article-admin-page .editor-format-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.article-admin-page .editor-format-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.article-admin-page .editor-format-option input {
+  width: auto;
+  min-height: auto;
+  margin-top: 4px;
+  accent-color: #000;
+}
+
+.article-admin-page .editor-format-option strong {
+  display: block;
+  color: #222;
+  font: 500 11px "Montserrat", Arial, sans-serif;
+}
+
+.article-admin-page .editor-format-option small {
+  display: block;
+  margin-top: 6px;
+  color: #777;
+  font: 11px/1.6 "Lora", Georgia, serif;
+}
+
+/* Section builder */
+
+.article-admin-page .editor-section-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+
+.article-admin-page .editor-section-toolbar > span {
+  width: 100%;
+  color: #777;
+  font: 500 9px "Montserrat", Arial, sans-serif;
+  letter-spacing: .14em;
+}
+
+.article-admin-page .editor-section-toolbar button {
+  padding: 9px 11px;
+  background: #fff;
+  color: #222;
+  border: 1px solid #d8d3cd;
+  font-size: 8px;
+}
+
+.article-admin-page .editor-section-toolbar button:hover {
+  background: #f2ece6;
+}
+
+.article-admin-page .editor-section-list {
+  display: grid;
+  gap: 15px;
+}
+
+.article-admin-page .editor-empty-sections {
+  padding: 25px;
+  border: 1px dashed #ccc;
+  background: #fafafa;
+  text-align: center;
+}
+
+.article-admin-page .editor-empty-sections p {
+  color: #333;
+  font-size: 13px;
+}
+
+.article-admin-page .editor-empty-sections small {
+  color: #888;
+  font-size: 11px;
+}
+
+.article-admin-page .editor-section-card {
+  min-width: 0;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dedbd7;
+}
+
+.article-admin-page .editor-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article-admin-page .editor-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.article-admin-page .editor-section-actions button {
+  min-height: 30px;
+  padding: 6px 9px;
+  background: #f5f5f5;
+  border-color: #ddd;
+  color: #222;
+  font-size: 8px;
+}
+
+.article-admin-page .editor-section-actions button[data-remove-section] {
+  color: #9b3d36;
+}
+
+.article-admin-page .editor-section-fields {
+  padding-top: 12px;
+}
+
+.article-admin-page .section-richtext {
+  min-height: 150px;
+  padding: 13px;
+  border: 1px solid #dedbd7;
+  background: #fff;
+  color: #333;
+  font: 14px/1.8 "Lora", Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.article-admin-page .section-product-checks,
+.article-admin-page .section-article-checks {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.article-admin-page .editor-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 10px;
+  background: #f8f5f0;
+  color: #333;
+  font: 11px "Lora", Georgia, serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.article-admin-page .editor-checkbox-label input {
+  width: auto;
+  min-height: auto;
+  accent-color: #000;
+}
+
+/* Publish panel */
+
+.article-admin-page .editor-publish-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  background: #f8f5f0;
+}
+
+.article-admin-page .editor-publish-panel h2 {
+  margin: 7px 0;
+  font-size: 24px;
+}
+
+.article-admin-page .editor-publish-panel p:not(.editor-eyebrow) {
+  color: #666;
+  font-size: 11px;
+}
+
+.article-admin-page .editor-publish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.article-admin-page .editor-secondary-button {
+  background: #fff;
+  color: #222;
+  border: 1px solid #ccc;
+}
+
+.article-admin-page .editor-secondary-button:hover {
+  background: #eee;
+  color: #000;
+}
+
+/* Buttons and messages */
+
+.article-admin-page button {
+  min-height: 39px;
+  padding: 10px 15px;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font: 500 9px "Montserrat", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.article-admin-page button:hover {
+  background: #444;
+  border-color: #444;
+}
+
+.article-admin-page button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.article-admin-page [role="status"] {
+  color: #555;
+  font: 11px/1.6 "Montserrat", Arial, sans-serif;
+}
+
+/* Article and product lists */
+
+.article-admin-page .editor-article-list,
+.article-admin-page .editor-product-list {
+  display: grid;
+  gap: 0;
+}
+
+.article-admin-page .admin-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article-admin-page .admin-thumb {
+  width: 62px;
+  height: 68px;
+  flex: none;
+  object-fit: cover;
+  background: #f5f5f5;
+}
+
+.article-admin-page .admin-info {
+  flex: 1;
+  min-width: 120px;
+}
+
+.article-admin-page .admin-info strong {
+  display: block;
+  color: #222;
+  font: 400 16px/1.4 "Playfair Display", Georgia, serif;
+}
+
+.article-admin-page .admin-info small {
+  display: block;
+  margin-top: 5px;
+  color: #777;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.article-admin-page .admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.article-admin-page .admin-actions button {
+  min-height: 32px;
+  padding: 7px 10px;
+  background: #fff;
+  color: #222;
+  border: 1px solid #ddd;
+}
+
+.article-admin-page .admin-actions button:hover {
+  background: #f2ece6;
+}
+
+.article-admin-page .admin-actions button[data-delete-article] {
+  color: #9b3d36;
+}
+
+/* Public buying guides and editorial sections */
+
+.article-body .amisa-article-section {
+  margin: 48px 0;
+}
+
+.article-body .amisa-article-section > h2 {
+  margin: 0 0 20px;
+  color: #000;
+  font: 400 clamp(27px, 3.5vw, 38px)/1.2 "Cormorant Garamond", Georgia, serif;
+}
+
+.article-body .amisa-section-copy {
+  color: #333;
+  font: 400 16px/1.9 "Lora", Georgia, serif;
+}
+
+.article-body .amisa-section-copy p {
+  margin: 0 0 18px;
+}
+
+.article-body .amisa-editorial-verdict {
+  padding: 16px 20px;
+  margin: 18px 0;
+  background: #f5f5f5;
+  border-left: 2px solid #000;
+  color: #222;
+  font: italic 17px/1.7 "Cormorant Garamond", Georgia, serif;
+}
+
+/* Product recommendations */
+
+.article-body .amisa-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 25px 0;
+}
+
+.article-body .amisa-product-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+}
+
+.article-body .amisa-product-image-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.article-body .amisa-product-image {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.article-body .amisa-product-card-content {
+  padding: 18px;
+}
+
+.article-body .amisa-product-card h3 {
+  margin: 6px 0 12px;
+  color: #000;
+  font: 400 23px/1.3 "Cormorant Garamond", Georgia, serif;
+}
+
+.article-body .amisa-product-card p {
+  color: #444;
+  font: 400 13px/1.7 "Lora", Georgia, serif;
+}
+
+.article-body .amisa-product-label {
+  margin: 0 0 7px;
+  color: #777;
+  font: 500 9px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.article-body .amisa-product-price {
+  margin-top: 15px;
+  color: #000;
+  font: 500 12px/1.5 "Montserrat", Arial, sans-serif;
+}
+
+.article-body .amisa-product-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 18px;
+  background: #000;
+  color: #fff;
+  font: 500 9px/1.4 "Montserrat", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Product reviews */
+
+.article-body .amisa-review-section {
+  padding-top: 28px;
+  border-top: 1px solid #e5e5e5;
+  scroll-margin-top: 30px;
+}
+
+.article-body .amisa-review-section .amisa-product-card {
+  display: grid;
+  grid-template-columns: minmax(180px, .8fr) 1.2fr;
+  margin: 20px 0;
+}
+
+.article-body .amisa-review-section .amisa-product-image-wrap {
+  height: 100%;
+  min-height: 220px;
+  aspect-ratio: auto;
+}
+
+.article-body .amisa-review-section .amisa-product-card-content {
+  align-self: center;
+}
+
+/* Comparison table */
+
+.article-body .amisa-comparison-wrap {
+  width: 100%;
+  margin: 24px 0;
+  overflow-x: auto;
+  border: 1px solid #e5e5e5;
+}
+
+.article-body .amisa-comparison-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  background: #fff;
+  font: 12px/1.7 "Lora", Georgia, serif;
+}
+
+.article-body .amisa-comparison-table th,
+.article-body .amisa-comparison-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body .amisa-comparison-table th {
+  background: #f5f5f5;
+  color: #000;
+  font: 500 9px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Further research */
+
+.article-body .amisa-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.article-body .amisa-related-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  color: #000;
+  text-decoration: none;
+}
+
+.article-body .amisa-related-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.article-body .amisa-related-card-content {
+  padding: 17px;
+}
+
+.article-body .amisa-related-card h3 {
+  margin: 0 0 9px;
+  font: 400 21px/1.3 "Cormorant Garamond", Georgia, serif;
+}
+
+.article-body .amisa-related-card p {
+  color: #555;
+  font: 12px/1.7 "Lora", Georgia, serif;
+}
+
+/* Advertisement placeholder */
+
+.article-body .amisa-ad-placeholder {
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 42px 0;
+  padding: 24px;
+  border: 1px dashed #cfcfcf;
+  background: #fafafa;
+  text-align: center;
+}
+
+/* See all our picks drawer */
+
+.amisa-picks-drawer {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "Lora", Georgia, serif;
+}
+
+.amisa-picks-toggle {
+  max-width: 190px;
+  padding: 15px 17px;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font: 500 9px/1.5 "Montserrat", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.amisa-picks-panel {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 31;
+  width: min(390px, 88vw);
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 25px;
+  background: #fff;
+  border-right: 1px solid #e5e5e5;
+  box-shadow: 10px 0 40px rgba(0,0,0,.12);
+}
+
+.amisa-picks-panel[hidden] {
+  display: none !important;
+}
+
+.amisa-picks-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.amisa-picks-panel-header h2 {
+  margin: 0;
+  color: #000;
+  font: 400 30px "Cormorant Garamond", Georgia, serif;
+}
+
+.amisa-picks-panel .amisa-picks-close {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #000;
+  font: 300 28px Georgia, serif;
+}
+
+.amisa-picks-list {
+  display: grid;
+}
+
+.amisa-pick-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e5e5e5;
+  color: #000;
+  text-decoration: none;
+}
+
+.amisa-pick-item img {
+  width: 65px;
+  height: 72px;
+  margin: 0;
+  flex: none;
+  object-fit: cover;
+}
+
+.amisa-pick-item span {
+  display: grid;
+  gap: 5px;
+}
+
+.amisa-pick-item small {
+  color: #777;
+  font: 500 8px "Montserrat", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.amisa-pick-item strong {
+  font: 400 17px/1.3 "Cormorant Garamond", Georgia, serif;
+}
+
+/* Responsive */
+
+@media(max-width: 900px) {
+  .article-admin-page .editor-workspace {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media(max-width: 680px) {
+  .article-admin-page {
+    margin: 15px auto;
+    padding: 12px;
+  }
+
+  .article-admin-page .editor-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .article-admin-page .editor-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .article-admin-page .editor-sidebar {
+    position: static;
+    padding: 12px;
+  }
+
+  .article-admin-page .editor-navigation {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .article-admin-page .editor-nav-item {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border: 1px solid #e5e5e5;
+  }
+
+  .article-admin-page .editor-format-options {
+    grid-template-columns: 1fr;
+  }
+
+  .article-admin-page .editor-publish-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .article-body .amisa-product-grid,
+  .article-body .amisa-related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .article-body .amisa-review-section .amisa-product-card {
+    grid-template-columns: 1fr;
+  }
+
+  .article-body .amisa-review-section .amisa-product-image-wrap {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .amisa-picks-drawer {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+
+  .amisa-picks-toggle {
+    writing-mode: horizontal-tb;
+    transform: none;
+    padding: 13px 16px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.18);
+  }
+
+  .amisa-picks-panel {
+    inset: auto 0 0;
+    width: 100%;
+    height: min(78dvh, 650px);
+    border: 0;
+    border-top: 1px solid #e5e5e5;
+    box-shadow: 0 -10px 40px rgba(0,0,0,.12);
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .article-admin-page *,
+  .article-body * {
+    scroll-behavior: auto;
+    transition: none !important;
+  }
+}
