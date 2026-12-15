@@ -42,8 +42,8 @@ exports.handler = async function () {
       }
 
       articles.push(...page);
-      if (page.length < PAGE_SIZE) break;
-      offset += PAGE_SIZE;
+      if (page.length === 0) break;
+      offset += page.length;
     }
 
     const urls = [
