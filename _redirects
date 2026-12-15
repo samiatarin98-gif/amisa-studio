@@ -1,3 +1,4 @@
+/sitemap.xml  /.netlify/functions/sitemap  200!
 /admin  /admin.html  200
 /admin/  /admin.html  200
 /articles/:slug /article.html?slug=:slug 200
